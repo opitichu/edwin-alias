@@ -1,88 +1,1200 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Opitichue Editing — cinematic video edits, photo editing and graphic design by Edwin Alias.">
-  <meta name="theme-color" content="#090810">
-  <title>Opitichue Editing | Edwin Alias</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Opitichue Editing by Edwin Alias. Cinematic video editing, photo editing and graphic design.">
+<title>Opitichue Editing | Every Frame Has a Story</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #090810;
+    --surface: #12101b;
+    --surface2: #1b1727;
+    --purple: #a855f7;
+    --light-purple: #c084fc;
+    --white: #f8f5ff;
+    --muted: #9690a5;
+    --border: rgba(255,255,255,.09);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 85px;
+}
+
+body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font: inherit;
+}
+
+.container {
+    width: min(1160px, 90%);
+    margin: auto;
+}
+
+/* NAVIGATION */
+
+header {
+    height: 78px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background: rgba(9,8,16,.85);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border);
+}
+
+.nav {
+    height: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-family: 'Outfit', sans-serif;
+    font-size: 23px;
+    font-weight: 900;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: var(--light-purple);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+.nav-links a {
+    font-size: 13px;
+    color: var(--muted);
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: var(--light-purple);
+}
+
+.nav-contact {
+    padding: 11px 20px;
+    border: 1px solid #8942bd;
+    border-radius: 6px;
+    color: var(--light-purple) !important;
+}
+
+.menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 26px;
+    cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 760px;
+    padding: 160px 0 100px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 65px;
+}
+
+.eyebrow {
+    color: var(--light-purple);
+    letter-spacing: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(52px, 6.5vw, 82px);
+    line-height: .99;
+    letter-spacing: -4px;
+    font-weight: 800;
+}
+
+.gradient-text {
+    background: linear-gradient(90deg, #c084fc, #9333ea, #e0b5ff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.hero-description {
+    max-width: 450px;
+    margin: 25px 0 35px;
+    color: var(--muted);
+    line-height: 1.9;
+    font-size: 15px;
+}
+
+.buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 15px 23px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 700;
+    transition: .3s;
+}
+
+.btn-primary {
+    background: #9333ea;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #a855f7;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px #9333ea40;
+}
+
+.btn-outline {
+    border: 1px solid var(--border);
+}
+
+.btn-outline:hover {
+    border-color: var(--light-purple);
+    color: var(--light-purple);
+}
+
+.hero-stats {
+    display: flex;
+    gap: 35px;
+    margin-top: 55px;
+}
+
+.stat strong {
+    display: block;
+    font-family: 'Outfit';
+    font-size: 24px;
+}
+
+.stat span {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+/* EDITING WORKSPACE */
+
+.workspace {
+    background: linear-gradient(145deg, #20152e, #100e19);
+    border: 1px solid #ffffff17;
+    border-radius: 14px;
+    padding: 23px;
+    position: relative;
+    box-shadow: 0 0 90px #9333ea19;
+}
+
+.workspace-top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: var(--muted);
+    margin-bottom: 20px;
+}
+
+.live {
+    color: #a78bfa;
+}
+
+.preview-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 9px;
+}
+
+.preview-frame {
+    aspect-ratio: 3/4;
+    border-radius: 5px;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 40px;
+}
+
+.frame-one {
+    background: linear-gradient(145deg,#8052a5,#20132f);
+}
+
+.frame-two {
+    background: linear-gradient(145deg,#bb709b,#2c183d);
+}
+
+.frame-three {
+    background: linear-gradient(145deg,#527da5,#15142b);
+}
+
+.preview-frame span {
+    filter: drop-shadow(0 5px 15px #000);
+}
+
+.timeline-title {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    margin: 22px 0 12px;
+}
+
+.timeline-track {
+    display: flex;
+    gap: 5px;
+    height: 22px;
+    margin-bottom: 8px;
+}
+
+.track {
+    border-radius: 3px;
+    animation: timelinePulse 3s infinite alternate;
+}
+
+.track-1 { background: #8439bd; width: 32%; }
+.track-2 { background: #b05bc8; width: 26%; }
+.track-3 { background: #583b83; flex: 1; }
+.track-4 { background: #374c83; width: 25%; }
+.track-5 { background: #7853ad; width: 35%; }
+.track-6 { background: #a04a9d; flex: 1; }
+
+@keyframes timelinePulse {
+    from { opacity: .65; }
+    to { opacity: 1; }
+}
+
+.workspace-footer {
+    display: flex;
+    justify-content: space-between;
+    color: var(--muted);
+    font-size: 10px;
+    margin-top: 18px;
+}
+
+/* COMMON SECTIONS */
+
+section {
+    padding: 105px 0;
+}
+
+.section-label {
+    color: var(--light-purple);
+    font-size: 11px;
+    letter-spacing: 4px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.section-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(35px,4vw,48px);
+    letter-spacing: -1.5px;
+    margin-bottom: 15px;
+}
+
+.section-description {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* DIVIDER */
+
+.marquee {
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 23px 0;
+    overflow: hidden;
+    white-space: nowrap;
+    color: #9c91aa;
+    font-size: 11px;
+    letter-spacing: 5px;
+    text-align: center;
+}
+
+/* PORTFOLIO */
+
+.work-section {
+    background: #0d0b15;
+}
+
+.work-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    margin-bottom: 45px;
+    gap: 20px;
+}
+
+.work-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 22px;
+}
+
+.work-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    transition: .35s;
+}
+
+.work-card:hover {
+    transform: translateY(-8px);
+    border-color: #9b4ed4;
+}
+
+.work-image {
+    height: 230px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 65px;
+    overflow: hidden;
+}
+
+.work-image::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(transparent 55%,#09081099);
+}
+
+.video-image {
+    background: linear-gradient(135deg,#64417e,#181023);
+}
+
+.photo-image {
+    background: linear-gradient(135deg,#8d4e75,#24132e);
+}
+
+.design-image {
+    background: linear-gradient(135deg,#345b80,#171329);
+}
+
+.work-image .number {
+    position: absolute;
+    bottom: 15px;
+    left: 20px;
+    font-size: 10px;
+    letter-spacing: 3px;
+    z-index: 2;
+}
+
+.work-info {
+    padding: 23px;
+}
+
+.work-info h3 {
+    font-family: 'Outfit';
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.work-info p {
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--muted);
+}
+
+.work-link {
+    display: inline-block;
+    margin-top: 20px;
+    color: var(--light-purple);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* ABOUT */
+
+.about-section {
+    background: #100e18;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: .85fr 1.15fr;
+    align-items: center;
+    gap: 90px;
+}
+
+.profile-card {
+    background: linear-gradient(145deg,#251735,#12101b);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    min-height: 360px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.profile-card::before {
+    content: '';
+    width: 250px;
+    height: 250px;
+    position: absolute;
+    border-radius: 50%;
+    background: #9333ea20;
+    filter: blur(65px);
+}
+
+.profile-symbol {
+    width: 145px;
+    height: 145px;
+    background: linear-gradient(145deg,#8538bb,#21152f);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 55px;
+    position: relative;
+    border: 1px solid #c084fc55;
+    margin-bottom: 25px;
+}
+
+.profile-card h3 {
+    font-family: 'Outfit';
+    font-size: 24px;
+    position: relative;
+}
+
+.profile-card p {
+    color: var(--light-purple);
+    letter-spacing: 3px;
+    font-size: 10px;
+    margin-top: 10px;
+    position: relative;
+}
+
+.about-text {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 2;
+    margin: 20px 0 30px;
+}
+
+.software-title {
+    font-family: 'Outfit';
+    font-size: 18px;
+    margin-bottom: 17px;
+}
+
+.software-grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 11px;
+}
+
+.software {
+    background: #1b1727;
+    border: 1px solid var(--border);
+    padding: 14px;
+    border-radius: 6px;
+    font-size: 12px;
+    transition: .3s;
+}
+
+.software:hover {
+    border-color: var(--purple);
+    color: var(--light-purple);
+}
+
+/* CONTACT */
+
+.contact-section {
+    text-align: center;
+    padding: 120px 0;
+}
+
+.contact-section h2 {
+    font-family: 'Outfit';
+    font-size: clamp(42px,6vw,68px);
+    line-height: 1.1;
+    margin: 20px 0;
+    letter-spacing: -2px;
+}
+
+.contact-section p {
+    color: var(--muted);
+    margin-bottom: 35px;
+    font-size: 14px;
+}
+
+.instagram-btn {
+    display: inline-flex;
+    gap: 12px;
+    align-items: center;
+    padding: 15px 28px;
+    background: linear-gradient(90deg,#833ab4,#c13584,#e1306c);
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 700;
+    transition: .3s;
+}
+
+.instagram-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 30px #c1358450;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 30px 0;
+    border-top: 1px solid var(--border);
+}
+
+.footer-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.footer-text {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.footer-links {
+    display: flex;
+    gap: 20px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* SCROLL ANIMATION */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity .7s ease, transform .7s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* MOBILE */
+
+@media(max-width:850px) {
+    .hero {
+        grid-template-columns: 1fr;
+        gap: 55px;
+        padding-top: 140px;
+    }
+
+    .workspace {
+        max-width: 550px;
+        width: 100%;
+    }
+
+    .about-grid {
+        gap: 45px;
+    }
+}
+
+@media(max-width:650px) {
+    header {
+        height: 68px;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    .nav-links {
+        position: absolute;
+        top: 68px;
+        left: 0;
+        width: 100%;
+        background: #100e18;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 20px 5%;
+        gap: 0;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .nav-links a {
+        padding: 15px 0;
+    }
+
+    .nav-contact {
+        border: none;
+        padding: 15px 0;
+    }
+
+    .hero {
+        padding-top: 125px;
+        min-height: auto;
+    }
+
+    .hero h1 {
+        font-size: 55px;
+        letter-spacing: -2.5px;
+    }
+
+    .hero-stats {
+        gap: 20px;
+    }
+
+    .stat strong {
+        font-size: 20px;
+    }
+
+    section {
+        padding: 75px 0;
+    }
+
+    .work-heading {
+        display: block;
+    }
+
+    .work-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .work-image {
+        height: 210px;
+    }
+
+    .about-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-card {
+        min-height: 300px;
+    }
+
+    .software-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .footer-inner {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .contact-section {
+        padding: 90px 0;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
+</style>
 </head>
+
 <body>
-  <header class="site-header">
-    <a class="brand" href="#home">OPITICHUE<span>.</span></a>
-    <nav aria-label="Main navigation">
-      <a href="#home">Home</a><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a>
-    </nav>
-  </header>
 
-  <main>
-    <section class="hero" id="home">
-      <div class="eyebrow">VIDEO EDITOR · VISUAL CREATIVE</div>
-      <h1>Every Frame<br>Has a <span>Story.</span></h1>
-      <p class="lead">Crafting cinematic edits, striking visuals and creative experiences.</p>
-      <div class="hero-actions">
-        <a class="button" href="#work">Explore My Work ↗</a>
-        <a class="button button-outline" href="#about">About Me</a>
-      </div>
-      <div class="timeline-card" aria-label="Decorative video editing timeline">
-        <div class="frames">
-          <div class="frame frame-one"><span>01 / CINEMATIC</span></div>
-          <div class="frame frame-two"><span>02 / VISUAL STORY</span></div>
-          <div class="frame frame-three"><span>03 / CREATIVE</span></div>
+<!-- NAVIGATION -->
+
+<header>
+    <div class="container nav">
+
+        <a href="#home" class="logo">
+            OPITI<span>CHUE.</span>
+        </a>
+
+        <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">
+            ☰
+        </button>
+
+        <nav class="nav-links" id="navLinks">
+            <a href="#home">Home</a>
+            <a href="#work">Work</a>
+            <a href="#about">About</a>
+            <a href="#contact" class="nav-contact">Contact ↗</a>
+        </nav>
+
+    </div>
+</header>
+
+
+<!-- HERO SECTION -->
+
+<main>
+
+<section class="container hero" id="home">
+
+    <div class="hero-content reveal">
+
+        <div class="eyebrow">
+            VIDEO EDITOR · VISUAL CREATIVE
         </div>
-        <div class="timeline-labels"><span>EDITING TIMELINE</span><span>00:00:24:18</span></div>
-        <div class="timeline"><i></i><i></i><i></i><i></i></div>
-      </div>
-    </section>
 
-    <section class="section" id="work">
-      <div class="eyebrow">01 / PORTFOLIO</div>
-      <h2>The Showreel<span class="accent">.</span></h2>
-      <p class="section-intro">A collection of creativity, frames and visual stories.</p>
-      <div class="work-grid">
-        <article class="work-card">
-          <div class="work-art art-video">▶</div>
-          <div class="work-copy"><h3>Video Editing</h3><p>Motion-focused edits, reels and cinematic sequences.</p></div>
-        </article>
-        <article class="work-card">
-          <div class="work-art art-photo">✧</div>
-          <div class="work-copy"><h3>Photo Editing</h3><p>Photo enhancement, retouching and colour grading.</p></div>
-        </article>
-        <article class="work-card">
-          <div class="work-art art-design">▧</div>
-          <div class="work-copy"><h3>Graphic Design</h3><p>Creative posters, thumbnails and social media designs.</p></div>
-        </article>
-      </div>
-      <p class="note">Replace these sample visuals with Edwin's own editing projects.</p>
-    </section>
+        <h1>
+            Every Frame<br>
+            Has a <span class="gradient-text">Story.</span>
+        </h1>
 
-    <section class="section about-section" id="about">
-      <div class="about-grid">
-        <div>
-          <div class="eyebrow">02 / ABOUT THE EDITOR</div>
-          <h2>Meet the Editor<span class="accent">.</span></h2>
-          <p class="body-copy">I'm Edwin Alias, the creative mind behind Opitichue Editing. I create engaging video edits, enhance photographs and explore graphic design through a passion for visual storytelling.</p>
-          <div class="eyebrow tools-label">TOOLS I CREATE WITH</div>
-          <div class="software">
-            <span>CapCut</span><span>DaVinci Resolve</span><span>Adobe Premiere Pro</span>
-            <span>Lightroom</span><span>Photoshop</span><span>Canva</span>
-          </div>
+        <p class="hero-description">
+            Crafting cinematic edits, striking visuals and
+            creative experiences. Turning ordinary moments
+            into extraordinary visual stories.
+        </p>
+
+        <div class="buttons">
+            <a href="#work" class="btn btn-primary">
+                Explore My Work ↗
+            </a>
+
+            <a href="#about" class="btn btn-outline">
+                About Me
+            </a>
         </div>
-        <div class="portrait-placeholder" aria-label="Portrait placeholder">✦</div>
-      </div>
-    </section>
 
-    <section class="contact-section" id="contact">
-      <div class="eyebrow">03 / LET'S CONNECT</div>
-      <h2>Have a project<br>in mind?</h2>
-      <p>Let's create something remarkable.</p>
-      <a class="button" href="https://www.instagram.com/opitichue_editing/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
-      <div class="instagram-handle">@opitichue_editing</div>
-    </section>
-  </main>
+        <div class="hero-stats">
 
-  <footer><span>© <span id="year"></span> Opitichue Editing · Owned by Edwin Alias</span><a href="#home">Back to top ↑</a></footer>
-  <script src="script.js"></script>
+            <div class="stat">
+                <strong>01</strong>
+                <span>Video Editing</span>
+            </div>
+
+            <div class="stat">
+                <strong>02</strong>
+                <span>Photo Editing</span>
+            </div>
+
+            <div class="stat">
+                <strong>03</strong>
+                <span>Graphic Design</span>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- CREATIVE EDITING TIMELINE -->
+
+    <div class="workspace reveal">
+
+        <div class="workspace-top">
+            <span>CREATIVE WORKSPACE</span>
+            <span class="live">● LIVE VISUALS</span>
+        </div>
+
+        <div class="preview-grid">
+
+            <div class="preview-frame frame-one">
+                <span>🎬</span>
+            </div>
+
+            <div class="preview-frame frame-two">
+                <span>🌆</span>
+            </div>
+
+            <div class="preview-frame frame-three">
+                <span>✨</span>
+            </div>
+
+        </div>
+
+        <div class="timeline-title">
+            EDITING TIMELINE
+        </div>
+
+        <div class="timeline-track">
+            <div class="track track-1"></div>
+            <div class="track track-2"></div>
+            <div class="track track-3"></div>
+        </div>
+
+        <div class="timeline-track">
+            <div class="track track-4"></div>
+            <div class="track track-5"></div>
+            <div class="track track-6"></div>
+        </div>
+
+        <div class="timeline-track">
+            <div class="track track-2"></div>
+            <div class="track track-3"></div>
+            <div class="track track-1"></div>
+        </div>
+
+        <div class="workspace-footer">
+            <span>00:00:12:08</span>
+            <span>4K · 24 FPS</span>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- DIVIDER -->
+
+<div class="marquee">
+    EDIT &nbsp; ✦ &nbsp; CREATE &nbsp; ✦ &nbsp;
+    ENHANCE &nbsp; ✦ &nbsp; INSPIRE &nbsp; ✦ &nbsp;
+    EDIT &nbsp; ✦ &nbsp; CREATE
+</div>
+
+
+<!-- SELECTED WORK -->
+
+<section class="work-section" id="work">
+
+    <div class="container">
+
+        <div class="work-heading reveal">
+
+            <div>
+                <div class="section-label">PORTFOLIO / 01</div>
+
+                <h2 class="section-title">
+                    Selected Work<span class="gradient-text">.</span>
+                </h2>
+
+                <p class="section-description">
+                    The Showreel — A collection of creative expressions.
+                </p>
+            </div>
+
+        </div>
+
+
+        <div class="work-grid">
+
+            <!-- VIDEO EDITING -->
+
+            <article class="work-card reveal">
+
+                <div class="work-image video-image">
+                    🎞️
+                    <span class="number">01 / MOTION</span>
+                </div>
+
+                <div class="work-info">
+                    <h3>Video Editing</h3>
+
+                    <p>
+                        Motion-focused edits, reels and
+                        cinematic sequences.
+                    </p>
+
+                    <a href="https://www.instagram.com/opitichue_editing/"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="work-link">
+                        Explore Projects ↗
+                    </a>
+                </div>
+
+            </article>
+
+
+            <!-- PHOTO EDITING -->
+
+            <article class="work-card reveal">
+
+                <div class="work-image photo-image">
+                    📸
+                    <span class="number">02 / VISUALS</span>
+                </div>
+
+                <div class="work-info">
+                    <h3>Photo Editing</h3>
+
+                    <p>
+                        Photo enhancement, retouching
+                        and colour grading.
+                    </p>
+
+                    <a href="https://www.instagram.com/opitichue_editing/"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="work-link">
+                        Explore Projects ↗
+                    </a>
+                </div>
+
+            </article>
+
+
+            <!-- GRAPHIC DESIGN -->
+
+            <article class="work-card reveal">
+
+                <div class="work-image design-image">
+                    🎨
+                    <span class="number">03 / DESIGN</span>
+                </div>
+
+                <div class="work-info">
+                    <h3>Graphic Design</h3>
+
+                    <p>
+                        Creative posters, thumbnails
+                        and social media designs.
+                    </p>
+
+                    <a href="https://www.instagram.com/opitichue_editing/"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="work-link">
+                        Explore Projects ↗
+                    </a>
+                </div>
+
+            </article>
+
+        </div>
+
+        <p class="section-description" style="margin-top:25px">
+            Project previews will feature Edwin's own edits.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- ABOUT SECTION -->
+
+<section class="about-section" id="about">
+
+    <div class="container">
+
+        <div class="section-label">ABOUT / 02</div>
+
+        <div class="about-grid">
+
+            <div class="profile-card reveal">
+
+                <div class="profile-symbol">
+                    ✦
+                </div>
+
+                <h3>EDWIN ALIAS</h3>
+
+                <p>THE CREATIVE MIND</p>
+
+            </div>
+
+
+            <div class="about-content reveal">
+
+                <h2 class="section-title">
+                    Meet the Editor<span class="gradient-text">.</span>
+                </h2>
+
+                <p class="about-text">
+                    I'm Edwin Alias, the creative mind behind
+                    Opitichue Editing. I create engaging video
+                    edits, enhance photographs and explore
+                    graphic design through a passion for
+                    visual storytelling.
+                </p>
+
+                <h3 class="software-title">
+                    Tools of the Trade
+                </h3>
+
+                <div class="software-grid">
+
+                    <div class="software">◈ CapCut</div>
+
+                    <div class="software">◈ DaVinci Resolve</div>
+
+                    <div class="software">◈ Adobe Premiere Pro</div>
+
+                    <div class="software">◈ Lightroom</div>
+
+                    <div class="software">◈ Photoshop</div>
+
+                    <div class="software">◈ Canva</div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CONTACT SECTION -->
+
+<section class="contact-section" id="contact">
+
+    <div class="container reveal">
+
+        <div class="section-label">
+            LET'S CONNECT / 03
+        </div>
+
+        <h2>
+            Have a project<br>
+            in <span class="gradient-text">mind?</span>
+        </h2>
+
+        <p>
+            Let's create something remarkable.
+        </p>
+
+        <a href="https://www.instagram.com/opitichue_editing/"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="instagram-btn">
+
+            <span>◎</span>
+            Instagram ↗
+
+        </a>
+
+        <p style="margin-top:20px;font-size:12px">
+            @opitichue_editing
+        </p>
+
+    </div>
+
+</section>
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="container footer-inner">
+
+        <a href="#home" class="logo">
+            OPITI<span>CHUE.</span>
+        </a>
+
+        <div class="footer-text">
+            © <span id="year"></span> Opitichue Editing.
+            Owned by Edwin Alias.
+        </div>
+
+        <div class="footer-links">
+            <a href="#home">Home</a>
+            <a href="#work">Work</a>
+            <a href="#contact">Contact</a>
+        </div>
+
+    </div>
+
+</footer>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+// Mobile navigation
+
+const menuBtn = document.getElementById('menuBtn');
+const navLinks = document.getElementById('navLinks');
+
+menuBtn.addEventListener('click', () => {
+    navLinks.classList.toggle('active');
+    menuBtn.textContent =
+        navLinks.classList.contains('active') ? '✕' : '☰';
+});
+
+document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => {
+        navLinks.classList.remove('active');
+        menuBtn.textContent = '☰';
+    });
+});
+
+
+// Scroll reveal animation
+
+const observer = new IntersectionObserver((entries) => {
+
+    entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+        }
+
+    });
+
+}, {
+    threshold: 0.12
+});
+
+document.querySelectorAll('.reveal').forEach(element => {
+    observer.observe(element);
+});
+
+
+// Automatic copyright year
+
+document.getElementById('year').textContent =
+    new Date().getFullYear();
+
+</script>
+
 </body>
 </html>
